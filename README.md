@@ -61,5 +61,5 @@ SpringCart is a modern e-commerce web application built with Spring Boot, featur
 
 
 ## Contact
-- Email: soniya11@gmail.com
+- Email: mehrageeta602@gmail.com
 
