@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="SpringCart Admin Dashboard - Master Control" />
+    <title>Admin Dashboard - SpringCart</title>
+    <!-- Favicon-->
+    <link rel="icon" type="image/x-icon" href="assets/online-shopping.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0b0f19 0%, #111827 50%, #0b0f19 100%);
+            color: #f3f4f6;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .navbar-admin {
+            background: rgba(17, 24, 39, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .card-stat {
+            background: rgba(31, 41, 55, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card-stat:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .table-custom {
+            background: rgba(31, 41, 55, 0.8);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .table-custom th {
+            background: rgba(17, 24, 39, 0.95);
+            color: #9ca3af;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px 16px;
+        }
+
+        .table-custom td {
+            color: #e5e7eb;
+            padding: 14px 16px;
+            vertical-align: middle;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .product-thumb {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .nav-tabs .nav-link {
+            color: #9ca3af;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            padding: 12px 20px;
+        }
+
+        .nav-tabs .nav-link.active {
+            background: transparent;
+            color: #ef4444;
+            border-bottom: 3px solid #ef4444;
+        }
+
+        .modal-content-dark {
+            background: #1f2937;
+            color: #f3f4f6;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+
+        .form-control-dark,
+        .form-select-dark {
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #f3f4f6;
+        }
+
+        .form-control-dark:focus,
+        .form-select-dark:focus {
+            background: #111827;
+            color: #fff;
+            border-color: #ef4444;
+            box-shadow: 0 0 0 0.25rem rgba(239, 68, 68, 0.25);
+        }
+
+        .permission-matrix th,
+        .permission-matrix td {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-admin sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold text-white d-flex align-items-center" href="index.html">
+                <i class="bi bi-shield-fill-check text-danger me-2 fs-4"></i> SpringCart <span
+                    class="badge bg-danger ms-2">Master Admin</span>
+            </a>
+            <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse"
+                data-bs-target="#adminNav">
+                <i class="bi bi-list fs-2 text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="adminNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link text-white active" href="admin-dashboard.html"><i
+                                class="bi bi-speedometer2 me-1"></i> Admin Console</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white-50" href="seller-dashboard.html"><i class="bi bi-shop me-1"></i>
+                            Seller Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white-50" href="index.html#products"><i class="bi bi-bag me-1"></i> User
+                            Item Catalog</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-sm btn-outline-warning rounded-pill px-3" onclick="openRoleSwitchModal()">
+                        <i class="bi bi-arrow-repeat me-1"></i> Switch Role
+                    </button>
+                    <a href="index.html" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Store
+                    </a>
+                    <div class="d-flex align-items-center text-white">
+                        <span class="badge bg-danger me-2"><i class="bi bi-shield-lock-fill"></i> ROLE_ADMIN</span>
+                        <span id="adminEmailBadge"
+                            class="fw-semibold small text-danger-emphasis">soniyajeena11@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container-fluid px-4 py-4">
+        <!-- Master Admin Verification Banner -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="p-3 rounded-4 d-flex flex-wrap justify-content-between align-items-center"
+                    style="background: linear-gradient(90deg, rgba(31, 41, 55, 0.95) 0%, rgba(17, 24, 39, 0.95) 100%); border: 1px solid rgba(239, 68, 68, 0.3);">
+                    <div class="d-flex align-items-center gap-3 mb-2 mb-md-0">
+                        <div class="p-3 rounded-3" style="background: rgba(239, 68, 68, 0.15); color: #ef4444;">
+                            <i class="bi bi-shield-lock-fill fs-2"></i>
+                        </div>
+                        <div>
+                            <div class="d-flex align-items-center gap-2">
+                                <h5 class="mb-0 text-white fw-bold">Master Administrator Control Center</h5>
+                                <span class="badge bg-danger">Full System Privileges</span>
+                            </div>
+                            <p class="mb-0 text-white-50 small mt-1">
+                                Designated Admin: <strong class="text-white">soniyajeena11@gmail.com</strong> | Admin
+                                has all permissions: Full Catalog Control, User Management, Price Adjustments, and
+                                System Diagnostics.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="ensureAdminSession()">
+                            <i class="bi bi-key-fill me-1"></i> Refresh Admin Credentials
+                        </button>
+                        <a href="add-product.html" class="btn btn-danger btn-sm rounded-pill px-3">
+                            <i class="bi bi-plus-lg me-1"></i> Add Product
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metrics Row -->
+        <div class="row g-3 mb-4">
+            <div class="col-xl-2 col-md-4 col-6">
+                <div class="card-stat p-3">
+                    <span class="text-white-50 small text-uppercase fw-semibold">Total Products</span>
+                    <h3 class="mt-2 mb-0 fw-bold text-white" id="statProducts">0</h3>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-6">
+                <div class="card-stat p-3">
+                    <span class="text-white-50 small text-uppercase fw-semibold">Total Users</span>
+                    <h3 class="mt-2 mb-0 fw-bold text-info" id="statUsers">0</h3>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-6">
+                <div class="card-stat p-3">
+                    <span class="text-white-50 small text-uppercase fw-semibold">Active Sellers</span>
+                    <h3 class="mt-2 mb-0 fw-bold text-success" id="statSellers">0</h3>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-6">
+                <div class="card-stat p-3">
+                    <span class="text-white-50 small text-uppercase fw-semibold">Standard Users</span>
+                    <h3 class="mt-2 mb-0 fw-bold text-primary" id="statCustomers">0</h3>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-6">
+                <div class="card-stat p-3">
+                    <span class="text-white-50 small text-uppercase fw-semibold">Low Stock Items</span>
+                    <h3 class="mt-2 mb-0 fw-bold text-warning" id="statLowStock">0</h3>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-6">
+                <div class="card-stat p-3">
+                    <span class="text-white-50 small text-uppercase fw-semibold">Catalog Value</span>
+                    <h3 class="mt-2 mb-0 fw-bold text-danger" id="statValuation">$0.00</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <ul class="nav nav-tabs border-secondary mb-4" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="products-tab" data-bs-toggle="tab" data-bs-target="#productsPane"
+                    type="button" role="tab">
+                    <i class="bi bi-box-seam me-2"></i> All Products (Full Management)
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="users-tab" data-bs-toggle="tab" data-bs-target="#usersPane" type="button"
+                    role="tab" onclick="loadUsers()">
+                    <i class="bi bi-people-fill me-2"></i> Users & Role Management
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="system-tab" data-bs-toggle="tab" data-bs-target="#systemPane" type="button"
+                    role="tab">
+                    <i class="bi bi-sliders me-2"></i> System Diagnostics & Permissions Matrix
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Contents -->
+        <div class="tab-content" id="adminTabContent">
+            <!-- PANE 1: Products Management -->
+            <div class="tab-pane fade show active" id="productsPane" role="tabpanel">
+                <div class="card-stat p-4 mb-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1 text-white">Master Product Catalog</h4>
+                            <p class="text-white-50 small mb-0">Admin has all permissions: Add, Edit, Set Price, and
+                                Delete any product.</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <input type="text" id="adminSearchInput" class="form-control form-control-dark"
+                                placeholder="Search catalog...">
+                            <a href="add-product.html" class="btn btn-danger text-nowrap rounded-pill px-3">
+                                <i class="bi bi-plus-lg me-1"></i> Add Product
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive table-custom">
+                        <table class="table table-dark table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Set Price</th>
+                                    <th class="text-end">Admin Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminProductsBody">
+                                <tr>
+                                    <td colspan="7" class="text-center py-5 text-white-50">
+                                        <div class="spinner-border text-danger spinner-border-sm me-2"></div> Loading
+                                        products...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANE 2: Users & Role Management -->
+            <div class="tab-pane fade" id="usersPane" role="tabpanel">
+                <div class="card-stat p-4 mb-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1 text-white">Registered Users & Permissions</h4>
+                            <p class="text-white-50 small mb-0">Change roles dynamically between User, Seller, and
+                                Admin, or remove user accounts.</p>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm text-white-50 rounded-pill px-3"
+                            onclick="loadUsers()">
+                            <i class="bi bi-arrow-clockwise me-1"></i> Refresh Users
+                        </button>
+                    </div>
+
+                    <div class="table-responsive table-custom">
+                        <table class="table table-dark table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Email</th>
+                                    <th>Assigned Role</th>
+                                    <th>Change Role</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminUsersBody">
+                                <tr>
+                                    <td colspan="5" class="text-center py-5 text-white-50">
+                                        <div class="spinner-border text-danger spinner-border-sm me-2"></div> Loading
+                                        user accounts...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANE 3: System Diagnostics & Permissions Matrix -->
+            <div class="tab-pane fade" id="systemPane" role="tabpanel">
+                <div class="card-stat p-4 mb-4">
+                    <h4 class="fw-bold mb-3 text-white">SpringCart Role Permissions Matrix</h4>
+                    <p class="text-white-50 small mb-4">System permissions breakdown by assigned user role:</p>
+
+                    <div class="table-responsive table-custom mb-4">
+                        <table class="table table-dark table-bordered permission-matrix mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">Feature / Capability</th>
+                                    <th>User (Shopper)</th>
+                                    <th>Seller</th>
+                                    <th class="text-danger">Admin (soniyajeena11@gmail.com)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-start fw-semibold">Browse Items / Catalog</td>
+                                    <td><span class="badge bg-success">Yes</span></td>
+                                    <td><span class="badge bg-success">Yes</span></td>
+                                    <td><span class="badge bg-success">Yes</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-start fw-semibold">Cart & Checkout</td>
+                                    <td><span class="badge bg-success">Yes</span></td>
+                                    <td><span class="badge bg-success">Yes</span></td>
+                                    <td><span class="badge bg-success">Yes</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-start fw-semibold">Seller Dashboard Access</td>
+                                    <td><span class="badge bg-secondary">No</span></td>
+                                    <td><span class="badge bg-success">Yes</span></td>
+                                    <td><span class="badge bg-success">Yes</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-start fw-semibold">Add New Products</td>
+                                    <td><span class="badge bg-secondary">No</span></td>
+                                    <td><span class="badge bg-success">Yes</span></td>
+                                    <td><span class="badge bg-success">Yes</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-start fw-semibold">Delete Products</td>
+                                    <td><span class="badge bg-secondary">No</span></td>
+                                    <td><span class="badge bg-success">Yes</span></td>
+                                    <td><span class="badge bg-success">Yes</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-start fw-semibold">Set / Update Product Price</td>
+                                    <td><span class="badge bg-secondary">No</span></td>
+                                    <td><span class="badge bg-success">Yes</span></td>
+                                    <td><span class="badge bg-success">Yes</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-start fw-semibold">Admin Dashboard Access</td>
+                                    <td><span class="badge bg-secondary">No</span></td>
+                                    <td><span class="badge bg-secondary">No</span></td>
+                                    <td><span class="badge bg-danger">Exclusive</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-start fw-semibold">User & Role Management</td>
+                                    <td><span class="badge bg-secondary">No</span></td>
+                                    <td><span class="badge bg-secondary">No</span></td>
+                                    <td><span class="badge bg-danger">Exclusive</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-start fw-semibold">System Diagnostics & DB Console</td>
+                                    <td><span class="badge bg-secondary">No</span></td>
+                                    <td><span class="badge bg-secondary">No</span></td>
+                                    <td><span class="badge bg-danger">Exclusive</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h5 class="fw-bold mb-3 text-white">System Tools & Developer Links</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-3"
+                                style="background: rgba(17, 24, 39, 0.9); border: 1px solid rgba(255,255,255,0.08);">
+                                <h6 class="text-white fw-bold"><i class="bi bi-database me-2 text-info"></i>H2 Embedded
+                                    Database Console</h6>
+                                <p class="text-white-50 small mb-2">Inspect tables: <code>USERS</code>,
+                                    <code>PRODUCT</code>, <code>CART_ITEM</code>
+                                </p>
+                                <a href="/h2-console" target="_blank"
+                                    class="btn btn-outline-info btn-sm rounded-pill px-3">
+                                    Open H2 Console <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-3"
+                                style="background: rgba(17, 24, 39, 0.9); border: 1px solid rgba(255,255,255,0.08);">
+                                <h6 class="text-white fw-bold"><i class="bi bi-code-slash me-2 text-warning"></i>OpenAPI
+                                    / Swagger Documentation</h6>
+                                <p class="text-white-50 small mb-2">Interactive testing of all product, cart, user, and
+                                    admin REST endpoints.</p>
+                                <a href="/swagger-ui/index.html" target="_blank"
+                                    class="btn btn-outline-warning btn-sm rounded-pill px-3">
+                                    Open Swagger UI <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Price Modal -->
+    <div class="modal fade" id="adminSetPriceModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-dark">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-white"><i class="bi bi-tag-fill text-danger me-2"></i>Admin: Set Product
+                        Price</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="adminModalProductId">
+                    <div class="mb-3">
+                        <label class="form-label text-white-50">Product Name</label>
+                        <p class="fw-bold fs-5 text-white mb-0" id="adminModalProductName">-</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-white-50">Current Price</label>
+                        <p class="text-info fs-5 fw-bold mb-0" id="adminModalCurrentPrice">$0.00</p>
+                    </div>
+                    <div class="mb-3">
+                        <label for="adminModalNewPrice" class="form-label text-white fw-semibold">New Price ($)</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-secondary text-white">$</span>
+                            <input type="number" step="0.01" min="0.01"
+                                class="form-control form-control-dark fs-5 fw-bold" id="adminModalNewPrice" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger rounded-pill px-4" onclick="adminConfirmPriceUpdate()">
+                        <i class="bi bi-check-lg me-1"></i> Update Price
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Role Switch Modal -->
+    <div class="modal fade" id="roleSwitchModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-dark text-center p-3">
+                <div class="modal-header border-0 pb-0 justify-content-center">
+                    <h4 class="modal-title fw-bold text-white">Switch Role / Entry Mode</h4>
+                </div>
+                <div class="modal-body">
+                    <p class="text-white-50 mb-4">Choose how you want to interact with SpringCart:</p>
+                    <div class="d-grid gap-3">
+                        <button class="btn btn-outline-info p-3 text-start d-flex align-items-center gap-3 rounded-4"
+                            onclick="selectRoleMode('USER')">
+                            <i class="bi bi-cart3 fs-2 text-info"></i>
+                            <div>
+                                <strong class="d-block text-white fs-6">User / Shopper</strong>
+                                <small class="text-white-50">Browse items, add to cart, and checkout.</small>
+                            </div>
+                        </button>
+                        <button class="btn btn-outline-primary p-3 text-start d-flex align-items-center gap-3 rounded-4"
+                            onclick="selectRoleMode('SELLER')">
+                            <i class="bi bi-shop fs-2 text-primary"></i>
+                            <div>
+                                <strong class="d-block text-white fs-6">Seller Dashboard</strong>
+                                <small class="text-white-50">Manage inventory, set prices, add/delete products.</small>
+                            </div>
+                        </button>
+                        <button class="btn btn-danger p-3 text-start d-flex align-items-center gap-3 rounded-4"
+                            onclick="selectRoleMode('ADMIN')">
+                            <i class="bi bi-shield-lock-fill fs-2"></i>
+                            <div>
+                                <strong class="d-block text-white fs-6">Admin (Current -
+                                    soniyajeena11@gmail.com)</strong>
+                                <small class="text-white-50">Master control & user management.</small>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 justify-content-center">
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-4"
+                        data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11000">
+        <div id="adminToast" class="toast align-items-center text-white bg-success border-0" role="alert"
+            aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="adminToastMsg">Action completed successfully.</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let adminProducts = [];
+        let adminUsers = [];
+        let priceModal = null;
+
+        function showAdminToast(msg, isError = false) {
+            const toastEl = document.getElementById('adminToast');
+            const msgEl = document.getElementById('adminToastMsg');
+            msgEl.textContent = msg;
+            toastEl.className = `toast align-items-center text-white ${isError ? 'bg-danger' : 'bg-success'} border-0`;
+            const toast = new bootstrap.Toast(toastEl, { delay: 3500 });
+            toast.show();
+        }
+
+        function openRoleSwitchModal() {
+            new bootstrap.Modal(document.getElementById('roleSwitchModal')).show();
+        }
+
+        async function selectRoleMode(role) {
+            try {
+                if (role === 'ADMIN') {
+                    window.location.reload();
+                    return;
+                }
+                await fetch('/api/user/select-role', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ role: role })
+                });
+                if (role === 'SELLER') {
+                    window.location.href = 'seller-dashboard.html';
+                } else {
+                    window.location.href = 'index.html#products';
+                }
+            } catch (err) {
+                console.error(err);
+                if (role === 'USER') window.location.href = 'index.html#products';
+            }
+        }
+
+        async function ensureAdminSession() {
+            try {
+                const res = await fetch('/api/auth/demo-login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ role: 'ADMIN', email: 'soniyajeena11@gmail.com' })
+                });
+                if (res.ok) {
+                    showAdminToast('✅ Admin session active: soniyajeena11@gmail.com');
+                    loadAdminStats();
+                    loadAdminProducts();
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function loadAdminStats() {
+            try {
+                const res = await fetch('/api/admin/stats');
+                if (res.ok) {
+                    const stats = await res.json();
+                    document.getElementById('statProducts').textContent = stats.totalProducts || 0;
+                    document.getElementById('statUsers').textContent = stats.totalUsers || 0;
+                    document.getElementById('statSellers').textContent = stats.totalSellers || 0;
+                    document.getElementById('statCustomers').textContent = stats.regularUsers || 0;
+                    document.getElementById('statLowStock').textContent = stats.lowStockCount || 0;
+                    const val = stats.totalInventoryValue || 0;
+                    document.getElementById('statValuation').textContent = '$' + Number(val).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                }
+            } catch (err) {
+                console.error('Stats error:', err);
+            }
+        }
+
+        async function loadAdminProducts() {
+            try {
+                const res = await fetch('/api/products');
+                if (!res.ok) throw new Error('Failed to load products');
+                adminProducts = await res.json();
+                renderAdminProducts(adminProducts);
+            } catch (err) {
+                console.error(err);
+                document.getElementById('adminProductsBody').innerHTML = `
+                    <tr><td colspan="7" class="text-center text-danger py-4">${err.message}</td></tr>
+                `;
+            }
+        }
+
+        function renderAdminProducts(products) {
+            const tbody = document.getElementById('adminProductsBody');
+            if (!products || products.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-white-50">No products found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = products.map(p => {
+                const qty = p.quantity || 0;
+                const stockBadge = qty === 0
+                    ? `<span class="badge bg-danger">Out of stock</span>`
+                    : qty <= 5
+                        ? `<span class="badge bg-warning text-dark">${qty} (Low)</span>`
+                        : `<span class="badge bg-success">${qty} in stock</span>`;
+
+                return `
+                    <tr>
+                        <td>
+                            <img src="${p.image || '/images/Samsung.jpg'}" alt="${p.name}" class="rounded" style="width: 48px; height: 48px; object-fit: cover;" onerror="this.onerror=null; this.src='/images/Samsung.jpg';">
+                        </td>
+                        <td>
+                            <div class="fw-bold text-white">${escapeHtml(p.name)}</div>
+                            <small class="text-white-50">ID: ${p.id} | Brand: ${escapeHtml(p.brand || 'N/A')}</small>
+                        </td>
+                        <td><span class="badge bg-secondary">${escapeHtml(p.category || 'General')}</span></td>
+                        <td><span class="text-info fw-bold font-monospace">$${(p.price || 0).toFixed(2)}</span></td>
+                        <td>${stockBadge}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-info rounded-pill px-3" onclick="openAdminPriceModal(${p.id}, '${escapeHtml(p.name)}', ${p.price || 0})">
+                                <i class="bi bi-pencil-square me-1"></i> Set Price
+                            </button>
+                        </td>
+                        <td class="text-end">
+                            <div class="btn-group">
+                                <a href="update-product.html?id=${p.id}" class="btn btn-sm btn-outline-warning rounded-pill px-3 me-2">
+                                    <i class="bi bi-pencil-fill me-1"></i> Edit
+                                </a>
+                                <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="adminDeleteProduct(${p.id}, '${escapeHtml(p.name)}')">
+                                    <i class="bi bi-trash-fill me-1"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function loadUsers() {
+            try {
+                const res = await fetch('/api/admin/users');
+                if (!res.ok) throw new Error('Failed to load users');
+                adminUsers = await res.json();
+                renderUsers(adminUsers);
+            } catch (err) {
+                console.error(err);
+                document.getElementById('adminUsersBody').innerHTML = `
+                    <tr><td colspan="5" class="text-center text-danger py-4">${err.message}</td></tr>
+                `;
+            }
+        }
+
+        function renderUsers(users) {
+            const tbody = document.getElementById('adminUsersBody');
+            if (!users || users.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-5 text-white-50">No registered users found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = users.map(u => {
+                const isMasterAdmin = (u.email && u.email.toLowerCase() === 'soniyajeena11@gmail.com');
+                const roleBadge = u.role === 'ADMIN'
+                    ? `<span class="badge bg-danger"><i class="bi bi-shield-lock-fill"></i> ADMIN</span>`
+                    : u.role === 'SELLER'
+                        ? `<span class="badge bg-success"><i class="bi bi-shop"></i> SELLER</span>`
+                        : `<span class="badge bg-primary"><i class="bi bi-person"></i> USER</span>`;
+
+                return `
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-person-circle fs-4 me-2"></i>
+                                <div>
+                                    <div class="fw-bold text-white">${escapeHtml(u.name || 'User')}</div>
+                                    <small class="text-white-50">User ID: #${u.id}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="font-monospace text-white-50">${escapeHtml(u.email)}</span></td>
+                        <td>${roleBadge}</td>
+                        <td>
+                            ${isMasterAdmin ? '<span class="text-white-50 small fst-italic">Master Admin (Locked)</span>' : `
+                                <select class="form-select form-select-sm form-select-dark d-inline-block w-auto" onchange="changeUserRole(${u.id}, this.value)">
+                                    <option value="USER" ${u.role === 'USER' ? 'selected' : ''}>USER (Shopper)</option>
+                                    <option value="SELLER" ${u.role === 'SELLER' ? 'selected' : ''}>SELLER (Add/Delete/Price)</option>
+                                    <option value="ADMIN" ${u.role === 'ADMIN' ? 'selected' : ''}>ADMIN (Full Permissions)</option>
+                                </select>
+                            `}
+                        </td>
+                        <td class="text-end">
+                            ${isMasterAdmin ? '<span class="badge bg-secondary">Protected</span>' : `
+                                <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="deleteUserAccount(${u.id}, '${escapeHtml(u.name)}')">
+                                    <i class="bi bi-trash-fill me-1"></i> Remove
+                                </button>
+                            `}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function changeUserRole(userId, newRole) {
+            try {
+                const res = await fetch(`/api/admin/users/${userId}/role`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ role: newRole })
+                });
+                if (!res.ok) throw new Error(await res.text());
+                showAdminToast(`✅ User role updated to ${newRole}`);
+                loadAdminStats();
+                loadUsers();
+            } catch (e) {
+                console.error(e);
+                showAdminToast('❌ Failed to update role: ' + e.message, true);
+            }
+        }
+
+        async function deleteUserAccount(userId, name) {
+            if (!confirm(`Delete user account "${name}" (ID: ${userId})?`)) return;
+            try {
+                const res = await fetch(`/api/admin/users/${userId}`, { method: 'DELETE' });
+                if (!res.ok) throw new Error(await res.text());
+                showAdminToast(`✅ User "${name}" removed.`);
+                loadAdminStats();
+                loadUsers();
+            } catch (e) {
+                console.error(e);
+                showAdminToast('❌ Failed to remove user: ' + e.message, true);
+            }
+        }
+
+        function openAdminPriceModal(id, name, price) {
+            document.getElementById('adminModalProductId').value = id;
+            document.getElementById('adminModalProductName').textContent = name;
+            document.getElementById('adminModalCurrentPrice').textContent = '$' + (price || 0).toFixed(2);
+            document.getElementById('adminModalNewPrice').value = (price || 0).toFixed(2);
+            priceModal = new bootstrap.Modal(document.getElementById('adminSetPriceModal'));
+            priceModal.show();
+        }
+
+        async function adminConfirmPriceUpdate() {
+            const id = document.getElementById('adminModalProductId').value;
+            const newPrice = parseFloat(document.getElementById('adminModalNewPrice').value);
+            if (isNaN(newPrice) || newPrice <= 0) {
+                showAdminToast('Please enter a valid price greater than $0', true);
+                return;
+            }
+
+            try {
+                const res = await fetch(`/api/product/${id}/price`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ price: newPrice }),
+                    credentials: 'include'
+                });
+                if (!res.ok) throw new Error(await res.text());
+                showAdminToast(`✅ Product price updated to $${newPrice.toFixed(2)}`);
+                priceModal.hide();
+                loadAdminProducts();
+                loadAdminStats();
+            } catch (err) {
+                console.error(err);
+                showAdminToast('❌ Error: ' + err.message, true);
+            }
+        }
+
+        async function adminDeleteProduct(id, name) {
+            if (!confirm(`Admin Override: Delete product "${name}" (ID: ${id}) permanently?`)) return;
+            try {
+                const res = await fetch(`/api/product/${id}`, { method: 'DELETE', credentials: 'include' });
+                if (!res.ok) throw new Error(await res.text());
+                showAdminToast(`✅ Product "${name}" deleted successfully.`);
+                loadAdminProducts();
+                loadAdminStats();
+            } catch (err) {
+                console.error(err);
+                showAdminToast('❌ Delete failed: ' + err.message, true);
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, function (m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+            });
+        }
+
+        document.getElementById('adminSearchInput').addEventListener('input', function (e) {
+            const q = e.target.value.toLowerCase().trim();
+            if (!q) {
+                renderAdminProducts(adminProducts);
+                return;
+            }
+            const filtered = adminProducts.filter(p =>
+                (p.name && p.name.toLowerCase().includes(q)) ||
+                (p.brand && p.brand.toLowerCase().includes(q)) ||
+                (p.category && p.category.toLowerCase().includes(q))
+            );
+            renderAdminProducts(filtered);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            ensureAdminSession();
+        });
+    </script>
+</body>
+
+</html>
